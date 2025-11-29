@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DLT Unit-02 - Questions</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f9f9f9;
+      color: #333;
+      font-size: 1rem;
+    }
+    header {
+      background-color: #0077cc;
+      color: white;
+      padding: 1rem 0.5rem;
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+    .container {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 1rem;
+      background: white;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+      page-break-after: always;
+    }
+    h2 {
+      color: #0077cc;
+      margin: 2rem 0 1rem;
+      font-size: 1.6rem;
+    }
+    h3 {
+      color: #444;
+      margin-top: 0.8rem;
+      margin-bottom: 0.5rem;
+      font-size: 1.3rem;
+    }
+    p {
+      margin: 0.5rem 0;
+    }
+    ul {
+      margin: 0.3rem 0 1rem 1rem;
+      padding-left: 1rem;
+    }
+    li>ul {
+      margin-top: 0.3rem;
+      margin-bottom: 0.6rem;
+      padding-left: 0.7rem;
+    }
+    li>ul>li {
+      margin-bottom: 0.4rem;
+    }
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 1rem auto;
+      border-radius: 6px;
+    }
+    @media (max-width: 768px) {
+      body {
+        font-size: 0.95rem;
+      }
+      header {
+        font-size: 1.3rem;
+        padding: 0.8rem 0.5rem;
+      }
+      .container {
+        padding: 0.9rem;
+        margin: 1.5rem auto;
+      }
+      h2 {
+        font-size: 1.3rem;
+        margin-top: 1.8rem;
+      }
+      h3 {
+        font-size: 1.1rem;
+        margin-top: 0.7rem;
+      }
+      ul {
+        margin-left: 0.5rem;
+        padding-left: 0.7rem;
+      }
+      li>ul {
+        margin-top: 0.2rem;
+        margin-bottom: 0.4rem;
+        padding-left: 0.5rem;
+      }
+      li>ul>li {
+        margin-bottom: 0.3rem;
+      }
+      ul li {
+        font-size: 0.95rem;
+        line-height: 1.3rem;
+      }
+    }
+    @media print {
+      .container {
+        page-break-after: always;
+      }
+    }
+    img {
+      display: block;
+      max-width: 55%;
+      height: auto;
+      max-height: 280px;
+      object-fit: contain;
+      margin: 1rem auto;
+      border-radius: 6px;
+    }
+    #lightbox {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease;
+      z-index: 1000;
+      backdrop-filter: blur(5px);
+    }
+    #lightbox.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    #lightbox img {
+      max-width: 80%;
+      max-height: 80%;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(255,255,255,0.3);
+      transform: scale(0.8);
+      transition: transform 0.3s ease;
+    }
+    #lightbox.active img {
+      transform: scale(1);
+      cursor: zoom-out;
+    }
+    #image-tip {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0, 119, 204, 0.95);
+      color: #fff;
+      padding: 0.8rem 1.2rem;
+      border-radius: 6px;
+      font-size: 1rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      z-index: 2000;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.6s ease;
+    }
+    #image-tip.show {
+      opacity: 1;
+      visibility: visible;
+    }
+    img:hover {
+      transform: scale(1.05);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+      background: transparent;
+    }
+
+    th,
+    td {
+      border: 1px solid #ddd;
+      padding: 0.8rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: #0077cc;
+      color: white;
+      font-weight: bold;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f2f2f2;
+    }
+
+    tr:hover {
+      background-color: #e6f0ff;
+    }
+
+    .table-responsive {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      width: 100%;
+    }
+
+    .table-responsive table {
+      min-width: 640px;
+    }
+  </style>
+   <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WJ8GK8VNS9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-WJ8GK8VNS9');
+</script>
+</head>
+<body>
+  <header>
+    DLT Unit-02
+  </header>
+  <div id="image-tip">💡 Click on any image for better visualizing!</div>
+  <div id="lightbox">
+    <img id="lightbox-img" src="" alt="Enlarged image">
+  </div>
+
+  <div class="container">
+    <h2>1) Optimizers</h2>
+    <p>The process of adjusting the weights to reduce the errors is called as Optimization</p>
+    <h3>Types of Optimizers:</h3>
+    <ul>
+      <li>i) Gradient Descent:
+        <ul>
+          <li>Gradient Descent is used to train the machine learning model by updating the weights in the direction that reduces error</li>
+          <li>Types of Gradient Descent:</li>
+          <ul class="a">
+            <li>a) Batch Gradient Descent</li>
+            <li>b) SGD Gradient Descent</li>
+            <li>c) Mini-Batch Gradient Descent</li>
+          </ul>
+        </ul>
+      </li>
+      <li>ii) Momentum:
+        <ul>
+          <li>Momentum improves gradient descent by adding a velocity term</li>
+          <li>&#920;= &#920; - V<sub>t</sub></li>
+          <img src="Screenshot 2025-11-29 102407.png" alt="Momentum"/>
+        </ul>
+      </li>
+      <li>iii) RMSprop:
+        <ul>
+          <li>RMSprop fixes Adagrad's shrinking learning rate by using the average of squared gradients</li>
+        </ul>
+      </li>
+      <li>iv) Adam:
+        <ul>
+          <li>Adam stands for Adaptive Moment Estimation</li>
+          <li>Adam combines both momentum and RMSprop</li>
+        </ul>
+      </li>
+      <li>v) Adagrad:
+        <ul>
+          <li>Adagrad stands for Adaptive Gradient Algorithm</li>
+          <li>It is good for sparse data</li>
+        </ul>
+      </li>
+      <li>vi) AdaDelta:
+        <ul>
+          <li>AdaDelta is the improved version of Adagrad</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+    <header>
+    DLT Unit-02
+  </header>
+
+  <div class="container">
+    <h2>2) Adagrad</h2>
+    <ul>
+      <li>Adagrad stands for Adaptive Gradient Algorithm</li>
+      <li>It is good for sparse data</li>
+      <li>It uses larger updates for infrequent features</li>
+      <li>It uses smaller updates for frequent features</li>
+      <li>RMSprop fixes Adagrad's shrinking learning rate by using the average of squared gradients</li>
+      <img src="WhatsApp Image 2025-11-29 at 16.39.09_448ef662.jpg"/>
+    </ul>
+  </div>
+    <header>
+    DLT Unit-02
+  </header>
+
+  <div class="container">
+    <h2>3) Cost Function</h2>
+    <p>Cost Function is the difference between the predicted value and the actual value</p>
+    <ul>
+      <li>i) MSE:
+        <ul>
+          <li>MSE stands for Mean Squared Error</li>
+          <li>It is the mean square difference between the predicted value and the actual value</li>
+          <li>It is used for solving Regression Problems</li>
+          <img src="Screenshot 2025-11-29 131146.png" alt="MSE"/>
+        </ul>
+      </li>
+      <li>ii) MAE:
+        <ul>
+          <li>MAE stands for Mean Absolute Error</li>
+          <li>It is the Mean Absolute difference between the predicted value and the actual value</li>
+          <li>It is used for solving Regression Problems</li>
+          <img src="Screenshot 2025-11-29 131156.png" alt="MAE"/>
+        </ul>
+      </li>
+      <li>iii) Cross-Entropy Distribution:
+        <ul>
+          <li>It is the difference between the predicted distribution and the actual distribution</li>
+          <li>It is used for solving Classification Problems</li>
+          <li>There are mainly two types. They are:
+            <ul>
+              <li>a)Binary Cross-Entropy</li>
+              <li>b)Categorical Cross-Entropy</li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li>iv) Hinge Loss:
+        <ul>
+          <li>It is used to maximize the margin between classes</li>
+          <li>It is used for solving Classification Problems</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+    <header>
+    DLT Unit-02
+  </header>
+
+  <div class="container">
+    <h2>4) Forward Propagation VS Backward Propagation (or) Deep Learning Architecture</h2>
+    <h3>Forward Propagation:</h3>
+    <ul>
+      <li>The process of passing input data through hidden layers to generate output is called as Forward Propagation</li>
+      <li>Input Layer -> Hidden Layer -> Output Layer</li>
+      <li>It is very simple</li>
+      <li>It is unidirectional</li>
+      <li>It produces predictions or classifications</li>
+      <li>It does not handle errors</li>
+    </ul>
+    <h3>Backward Propagation:</h3>
+    <ul>
+      <li>The process of passing data backwards through hidden layers and adjusting the weights to reduce the errors</li>
+      <li>Output Layer -> Hidden Layer -> Input Layer</li>
+      <li>It is very Complex</li>
+      <li>It is bidirectional</li>
+      <li>It trains the model by adjusting the weights</li>
+      <li>It handles errors</li>
+    </ul>
+    <img src="WhatsApp Image 2025-11-29 at 17.02.20_69832604.jpg" alt="Deep Learning Architecture"/>
+  </div>
+    <header>
+    DLT Unit-02
+  </header>
+
+  <div class="container">
+    <h2>5) Methods to Improve Deep Learning Using Weight Initialization</h2>
+    <ul>
+      <li>i) Xavier Initialization:
+        <ul>
+          <li>It is used for Sigmoid and Tanh activation functions</li>
+          <li>There are mainly two types. They are:</li>
+          <ul>
+            <li>a) Normalized Xavier Initialization -> It uses Normal Distributions</li>
+            <li>b) Uniform Xavier Initialization -> It uses Uniform Distributions</li>
+          </ul>
+        </ul>
+      </li>
+      <li>ii) Match Initialization:
+        <ul>
+          <li>Match Initialization to correct Activation Function</li>
+          <li>It is good for deep networks</li>
+        </ul>
+      </li>
+      <li>iii) Proper Initialization:
+        <ul>
+          <li>With Proper Initialization, Gradients do not vanish during backpropagation</li>
+          <li>Proper Initialization is used to improve:</li>
+          <ul>
+            <li>-Stability</li>
+            <li>-Fastness</li>
+          </ul>
+        </ul>
+      </li>
+      <li>iv) Avoid Random Weights:
+        <ul>
+          <li>Assigning Random weights is not good for Deep Networks</li>
+          <li>Avoid Random Ranges like:</li>
+          <ul>
+            <li>[-0.1, 0.1]</li>
+            <li>[-1, 1]</li>
+          </ul>
+        </ul>
+      </li>
+    </ul>
+  </div>
+    <header>
+    DLT Unit-02
+  </header>
+
+  <div class="container">
+    <h2>6) Regularization</h2>
+    <p>Regualarizaion is a technique used to prevent overfitting</p>
+    <ul>
+      <li>overfitting:
+        <ul>
+          <li>Overfitting learns the training data (including noise) and shows weak performance on new data</li>
+        </ul>
+      </li>
+      <li>Regularization prevents overfitting by adding a penalty</li>
+      <li>There are mainly two types of Regularization. They are:
+        <ul>
+          <li>a) L1-Regularization</li>
+          <li>b) L2-Regularization</li>
+        </ul>
+      </li>
+    </ul>
+    <h3>a) L1-Regularisation:</h3>
+    <ul>
+      <li>It adds the Absolute weights to the Loss function</li>
+      <li>It prevents overfitting</li>
+      <li>It produces Sparse Models</li>
+      <li>It is useful for feature selection</li>
+      <li>It is less stable</li>
+      <img src="Screenshot 2025-11-29 144800.png" alt="L1-Regularisation"/>
+      <img src="WhatsApp Image 2025-11-29 at 17.10.01_8b9408e7.jpg" alt="L1-Regularisation"/>
+    </ul>
+    <h3>b) L2-Regularization</h3>
+    <ul>
+      <li>It adds the Squared weights to the Loss function</li>
+      <li>It also prevents overfitting</li>
+      <li>It produces non-sparse models</li>
+      <li>It is not useful for feature selection</li>
+      <li>It is more stable</li>
+      <img src="Screenshot 2025-11-29 144811.png" alt="L2-Regularisation"/>
+      <img src="WhatsApp Image 2025-11-29 at 17.10.17_1498396b.jpg" alt="L2-Regularisation"/>
+    </ul>
+    <h3>Combined-Regularization:</h3>
+    <ul>
+      <li>It combines both L1 and L2 Regularization</li>
+      <img src="Screenshot 2025-11-29 144823.png" alt="Combined-Regularization"/>
+    </ul>
+  </div>
+    <header>
+    DLT Unit-02
+  </header>
+
+  <div class="container">
+    <h2>7) SoftMax Layer</h2>
+    <p>SoftMax Layer is the final Layer in the Neural Network</p>
+    <ul>
+      <li>It is used for solving multi-class classifications</li>
+      <li>steps:</li>
+      <ul>
+        <li>i) All output values range between 0 and 1</li>
+        <li>ii) Sum of all these output values = 1</li>
+        <li>iii) Probability</li>
+        <img src="Screenshot 2025-11-29 150414.png" alt="Probability"/>
+      </ul>
+    </ul>
+    <img src="WhatsApp Image 2025-11-29 at 17.15.47_dcef7e5a.jpg" alt="SoftMax" />
+  </div>
+
+    <header>
+    DLT Unit-02
+  </header>
+
+  <div class="container">
+    <h2>8) AI vs ML vs DL</h2>
+    <ul>
+      <li>AI:
+        <ul>
+          <li>AI stands for Artificial Intelligence</li>
+          <li>Artificial Intelligence consists of both Deep Learning and Machine Learning</li>
+          <li>AI deals with making intelligent machines or computers to perform human-like-activities</li>
+          <img src="Screenshot 2025-11-29 171945.png" alt="Artificial Intelligence"/>
+        </ul>
+      </li>
+      <li>ML:
+        <ul>
+          <li>ML stands for Machine Learning</li>
+          <li>Machine Learning is a subset of Artificial Intelligence</li>
+          <li>Machine Learning allows Machines to learn from data without being explicitly programmed</li>
+          <img src="WhatsApp Image 2025-11-29 at 17.24.05_f54c95cc.jpg" alt="Machine Learning"/>
+        </ul>
+      </li>
+      <li>DL:
+        <ul>
+          <li>DL stands for Deep Learning</li>
+          <li>Deep Learning is a subset of Artificial Intelligence and Machine Learning</li>
+          <li>Here, Deep refers to the number of layers in a neural network</li>
+          <li>Deep Learning uses a neural network for learning the model</li>
+        <img src="WhatsApp Image 2025-11-29 at 17.02.20_69832604.jpg" alt="Deep Learning"/>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+    <header>
+    DLT Unit-02
+  </header>
+
+  <div class="container">
+    <h2>9) Biological vision and Machine vision</h2>
+    <ul>
+      <li>i)Biological Vision:
+        <ul>
+          <li>Biological Vision is the process by which animals see and process visual information</li>
+          <li>It mainly contains three parts. They are:</li>
+          <ul>
+            <li>Eyes</li>
+            <li>Brain</li>
+            <li>Nervous System</li>
+            <img src="Screenshot 2025-11-29 172749.png" alt="Biological Vision"/>
+          </ul>
+          <li>The Brain Uses Several techniques to visualize the image. They are:</li>
+          <ul>
+            <li>Edge Detection</li>
+            <li>Color Detection</li>
+            <li>Motion Detection</li>
+            <li>Depth Perceptron</li>
+          </ul>
+        </ul>
+      </li>
+      <li>ii)Machine Vision:
+        <ul>
+          <li>Biological Vision techniques are inspired to build modern vision techniques[Deep Learning]</li>
+          <img src="Screenshot 2025-11-29 172809.png" alt="Machine Vision"/>
+        </ul>
+        <img src="Screenshot 2025-11-29 172849.png" alt="difference between Biological Vision and Machine Vision"/>
+      </li>
+    </ul>
+  </div>
+
+    <header>
+    DLT Unit-02
+  </header>
+
+  <div class="container">
+    <h2>10) How to know if our model is suffering from the Exploding/Vanishing gradient problem</h2>
+    <ul>
+      <li>Vanishing Gradient:
+        <ul>
+          <li>Gradient is 0</li>
+          <li>weight is 0</li>
+          <li>very little loss</li>
+          <li>Almost Identical</li>
+        </ul>
+      </li>
+      <li>Exploding Gradient:
+        <ul>
+          <li>The gradient is extremely large</li>
+          <li>The weight is extremely large</li>
+          <li>loss reaches infinity</li>
+          <li>Grows rapidly</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+    <header>
+    DLT Unit-02
+  </header>
+
+  <div class="container">
+    <h2>11) Google Duplex</h2>
+    <ul>
+      <li>Google Duplex is an AI technology developed by Google in 2018</li>
+      <li>Google Duplex was developed by using deep learning and NLP</li>
+      <img src="WhatsApp Image 2025-11-29 at 17.33.44_f1439d3f.jpg" alt="google duplex"/>
+    </ul>
+  </div>
+
+  <script>
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    document.querySelectorAll("img").forEach(img => {
+      img.addEventListener("click", () => {
+        lightboxImg.src = img.src;
+        lightbox.classList.add("active");
+      });
+    });
+    lightbox.addEventListener("click", () => {
+      lightbox.classList.remove("active");
+    });
+  </script>
+  <script>
+    window.addEventListener("DOMContentLoaded", () => {
+      const tip = document.getElementById("image-tip");
+      tip.classList.add("show");
+      setTimeout(() => {
+        tip.classList.remove("show");
+      },5000);
+    });
+  </script>
+</body>
+</html>
